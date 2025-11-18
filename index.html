@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4POWER DZ - فيديو إشهاري يصنع الربح + الذكاء الاصطناعي</title>
+    <meta name="description" content="4POWER DZ - حلول فيديو إشهاري احترافية وأتمتة ذكية لتحقيق النجاح في الجزائر">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        :root {
+            --red: #ff4757;
+            --green: #2ed573;
+            --blue: #3742fa;
+            --yellow: #ffa502;
+            --purple: #8e44ad;
+            --teal: #00d2d3;
+            --dark: #2f3542;
+            --light: #f1f2f6;
+        }
+
+        body {
+            background: var(--dark);
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* الهيدر */
+        .header {
+            background: rgba(47, 53, 66, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--red);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--red), var(--yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--yellow);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--red), var(--yellow));
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6);
+        }
+
+        /* الهيرو سكشن */
+        .hero {
+            background: linear-gradient(135deg, rgba(47, 53, 66, 0.9), rgba(47, 53, 66, 0.7));
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-hero {
+            background: linear-gradient(45deg, var(--green), var(--blue));
+            padding: 15px 40px;
+            font-size: 1.2rem;
+        }
+
+        /* قسم القيمة */
+        .value-section {
+            padding: 80px 0;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--red), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--red);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .value-card:nth-child(2) {
+            border-top-color: var(--green);
+        }
+        .value-card:nth-child(3) {
+            border-top-color: var(--blue);
+        }
+        .value-card:nth-child(4) {
+            border-top-color: var(--yellow);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* قسم الخدمات */
+        .services {
+            padding: 80px 0;
+            background: var(--dark);
+        }
+
+        .services-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(45deg, var(--red), var(--yellow));
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--yellow);
+        }
+
+        .service-card h3 {
+            color: var(--yellow);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .service-features li:before {
+            content: "✓";
+            color: var(--green);
+            margin-left: 0.5rem;
+        }
+
+        /* قسم الباقات */
+        .pricing {
+            padding: 80px 0;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--yellow);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--red);
+            margin: 1rem 0;
+        }
+
+        .price-duration {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: right;
+        }
+
+        .pricing-features li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* نظام الحجز */
+        .booking-system {
+            padding: 80px 0;
+            background: var(--dark);
+        }
+
+        .calendar {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .calendar-day {
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .calendar-day:hover {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        .calendar-day.available {
+            background: var(--green);
+            color: white;
+        }
+
+        .calendar-day.booked {
+            background: var(--red);
+            color: white;
+            cursor: not-allowed;
+        }
+
+        /* بوابة الدفع */
+        .payment-section {
+            padding: 80px 0;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .payment-method {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .payment-method:hover {
+            border-color: var(--yellow);
+            transform: translateY(-5px);
+        }
+
+        .payment-method i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--blue);
+        }
+
+        /* التقييمات */
+        .ratings {
+            padding: 80px 0;
+            background: var(--dark);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: var(--yellow);
+        }
+
+        /* الفورم */
+        .order-form {
+            padding: 80px 0;
+            background: var(--dark);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--yellow);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--yellow);
+        }
+
+        /* الفوتر */
+        .footer {
+            background: #1e1e1e;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: var(--yellow);
+        }
+
+        .copyright {
+            color: #666;
+            margin-top: 2rem;
+        }
+
+        /* زر البحث في جوجل */
+        .google-search-btn {
+            background: linear-gradient(45deg, #4285f4, #34a853);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .google-search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(66, 133, 244, 0.4);
+        }
+
+        /* قسم البحث في جوجل */
+        .google-search-section {
+            background: var(--light);
+            padding: 60px 0;
+            color: var(--dark);
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .search-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid #4285f4;
+        }
+
+        .search-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .search-card h3 {
+            color: #4285f4;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+            
+            .services-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 5px;
+            }
+            
+            .calendar-day {
+                padding: 10px 5px;
+                font-size: 0.8rem;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+            }
+
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* شريط التحميل */
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), var(--yellow), var(--green), var(--blue));
+            background-size: 400% 400%;
+            animation: gradient 3s ease infinite;
+            z-index: 9999;
+            display: none;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التحميل -->
+    <div class="loading-bar" id="loadingBar"></div>
+
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">4POWER DZ</div>
+                <ul class="nav-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#pricing">الباقات</a></li>
+                    <li><a href="#booking">حجز موعد</a></li>
+                    <li><a href="#ratings">التقييمات</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+                <a href="https://wa.me/213540177414" class="btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> تواصل معنا
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- الهيرو سكشن -->
+    <section class="hero" id="home">
+        <video class="hero-video" autoplay muted loop>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-businessman-using-his-smartphone-44731-large.mp4" type="video/mp4">
+        </video>
+        <div class="container">
+            <h1 class="fade-in">فيديو إشهاري يصنع الربح</h1>
+            <p class="fade-in">نصنع لك فيديو يجذب – يقنع – ويبيع. حلول فيديو احترافية مدعومة بالذكاء الاصطناعي في الجزائر</p>
+            <a href="#order" class="btn btn-hero fade-in">🎬 اطلب الفيديو الآن</a>
+        </div>
+    </section>
+
+    <!-- قسم القيمة -->
+    <section class="value-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>لماذا تختار 4POWER DZ؟</h2>
+            </div>
+            <div class="value-grid">
+                <div class="value-card fade-in">
+                    <div class="value-icon">🎬</div>
+                    <h3>تصوير احترافي</h3>
+                    <p>جودة عالية بأحدث التقنيات والكاميرات الاحترافية في الجزائر</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon">🤖</div>
+                    <h3>ذكاء اصطناعي</h3>
+                    <p>أتمتة ذكية وتحليل بيانات متقدم لتحسين النتائج</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon">⚡</div>
+                    <h3>تسليم سريع</h3>
+                    <p>أسرع وقت تسليم في السوق مع جودة لا تضاهى</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon">💎</div>
+                    <h3>جودة مضمونة</h3>
+                    <p>ضمان استرجاع الأموال إذا لم تكن راضياً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتنا المتكاملة</h2>
+            </div>
+            
+            <div class="services-tabs">
+                <button class="tab-btn active" data-tab="video">خدمات الفيديو</button>
+                <button class="tab-btn" data-tab="ai">أتمتة الذكاء الاصطناعي</button>
+            </div>
+
+            <div class="tab-content active" id="video-tab">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>🎬 صناعة الفيديو الإشهاري</h3>
+                        <ul class="service-features">
+                            <li>تصوير المنتج / المكان / الشخص</li>
+                            <li>سيناريو وإخراج احترافي</li>
+                            <li>لقطات متعددة وجذابة</li>
+                            <li>جودة FULL HD أو 4K</li>
+                        </ul>
+                        <a href="https://wa.me/213540177414?text=أريد الاستفسار عن خدمة صناعة الفيديو الإشهاري" 
+                           class="btn" 
+                           target="_blank"
+                           style="margin-top: 1rem; padding: 10px 20px; font-size: 0.9rem;">
+                            اطلب هذه الخدمة
+                        </a>
+                    </div>
+                    <div class="service-card">
+                        <h3>✂ مونتاج احترافي</h3>
+                        <ul class="service-features">
+                            <li>قص وترتيب احترافي</li>
+                            <li>إضافة تأثيرات جذابة</li>
+                            <li>نصوص تسويقية مؤثرة</li>
+                            <li>موسيقى محفزة</li>
+                        </ul>
+                        <a href="https://wa.me/213540177414?text=أريد الاستفسار عن خدمة المونتاج الاحترافي" 
+                           class="btn" 
+                           target="_blank"
+                           style="margin-top: 1rem; padding: 10px 20px; font-size: 0.9rem;">
+                            اطلب هذه الخدمة
+                        </a>
+                    </div>
+                    <div class="service-card">
+                        <h3>🗣 تعليق صوتي مؤثر</h3>
+                        <ul class="service-features">
+                            <li>لهجة جزائرية / عربية فصحى</li>
+                            <li>نبرة مبيعات محفزة</li>
+                            <li>جودة صوت عالية</li>
+                            <li>تسجيل احترافي</li>
+                        </ul>
+                        <a href="https://wa.me/213540177414?text=أريد الاستفسار عن خدمة التعليق الصوتي" 
+                           class="btn" 
+                           target="_blank"
+                           style="margin-top: 1rem; padding: 10px 20px; font-size: 0.9rem;">
+                            اطلب هذه الخدمة
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="ai-tab">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>🤖 أتمتة التسويق</h3>
+                        <ul class="service-features">
+                            <li>روبوتات دردشة ذكية</li>
+                            <li>إرسال رسائل تلقائية</li>
+                            <li>تحليل سلوك العملاء</li>
+                            <li>تخصيص العروض</li>
+                        </ul>
+                        <a href="https://wa.me/213540177414?text=أريد الاستفسار عن خدمة أتمتة التسويق" 
+                           class="btn" 
+                           target="_blank"
+                           style="margin-top: 1rem; padding: 10px 20px; font-size: 0.9rem;">
+                            اطلب هذه الخدمة
+                        </a>
+                    </div>
+                    <div class="service-card">
+                        <h3>📊 تحليل البيانات</h3>
+                        <ul class="service-features">
+                            <li>تحليل أداء الفيديوهات</li>
+                            <li>تقارير أداء مفصلة</li>
+                            <li>توصيات ذكية للتحسين</li>
+                            <li>تنبؤات بالمبيعات</li>
+                        </ul>
+                        <a href="https://wa.me/213540177414?text=أريد الاستفسار عن خدمة تحليل البيانات" 
+                           class="btn" 
+                           target="_blank"
+                           style="margin-top: 1rem; padding: 10px 20px; font-size: 0.9rem;">
+                            اطلب هذه الخدمة
+                        </a>
+                    </div>
+                    <div class="service-card">
+                        <h3>🔄 أتمتة العمليات</h3>
+                        <ul class="service-features">
+                            <li>إدارة الطلبات تلقائياً</li>
+                            <li>متابعة العملاء</li>
+                            <li>إشعارات ذكية</li>
+                            <li>تكامل مع الأنظمة</li>
+                        </ul>
+                        <a href="https://wa.me/213540177414?text=أريد الاستفسار عن خدمة أتمتة العمليات" 
+                           class="btn" 
+                           target="_blank"
+                           style="margin-top: 1rem; padding: 10px 20px; font-size: 0.9rem;">
+                            اطلب هذه الخدمة
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم البحث في جوجل -->
+    <section class="google-search-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>🔍 ابحث عن خدماتنا في جوجل</h2>
+                <p>انقر على أي زر للبحث المباشر في جوجل عن خدماتنا</p>
+            </div>
+            <div class="search-grid">
+                <div class="search-card fade-in">
+                    <h3>ابحث عن فيديو إشهاري</h3>
+                    <p>اكتشف أفضل خدمات الفيديو الإشهاري في الجزائر</p>
+                    <a href="https://www.google.com/search?q=فيديو+إشهاري+الجزائر" 
+                       class="google-search-btn" 
+                       target="_blank"
+                       style="margin-top: 1rem;">
+                        <i class="fab fa-google"></i>
+                        ابحث في جوجل
+                    </a>
+                </div>
+                <div class="search-card fade-in">
+                    <h3>ابحث عن تصوير فيديو</h3>
+                    <p>ابحث عن خدمات التصوير الاحترافي فيديو</p>
+                    <a href="https://www.google.com/search?q=تصوير+فيديو+الجزائر" 
+                       class="google-search-btn" 
+                       target="_blank"
+                       style="margin-top: 1rem;">
+                        <i class="fab fa-google"></i>
+                        ابحث في جوجل
+                    </a>
+                </div>
+                <div class="search-card fade-in">
+                    <h3>ابحث عن ذكاء اصطناعي</h3>
+                    <p>اكتشف حلول الذكاء الاصطناعي للتسويق</p>
+                    <a href="https://www.google.com/search?q=ذكاء+اصطناعي+تسويق+الجزائر" 
+                       class="google-search-btn" 
+                       target="_blank"
+                       style="margin-top: 1rem;">
+                        <i class="fab fa-google"></i>
+                        ابحث في جوجل
+                    </a>
+                </div>
+                <div class="search-card fade-in">
+                    <h3>ابحث عن 4POWER DZ</h3>
+                    <p>ابحث عن علامتنا التجارية مباشرة</p>
+                    <a href="https://www.google.com/search?q=4POWER+DZ" 
+                       class="google-search-btn" 
+                       target="_blank"
+                       style="margin-top: 1rem;">
+                        <i class="fab fa-google"></i>
+                        ابحث عن 4POWER DZ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الباقات -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>باقاتنا المميزة</h2>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>الباقة الأساسية</h3>
+                    <div class="price">1,500 <span class="price-duration">دج</span></div>
+                    <ul class="pricing-features">
+                        <li>فيديو واحد قصير (10-15 ثانية)</li>
+                        <li>تصوير بسيط + مونتاج</li>
+                        <li>تعليق صوتي احترافي</li>
+                        <li>جودة HD</li>
+                        <li>تسليم خلال 48 ساعة</li>
+                    </ul>
+                    <a href="https://wa.me/213540177414?text=أريد حجز الباقة الأساسية بسعر 1,500 دج" 
+                       class="btn" 
+                       target="_blank">
+                        احجز الباقة
+                    </a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>باقة الأعمال</h3>
+                    <div class="price">30,000 <span class="price-duration">دج</span></div>
+                    <ul class="pricing-features">
+                        <li>فيديو إشهاري قوي (20-30 ثانية)</li>
+                        <li>تصوير احترافي 4K</li>
+                        <li>سيناريو متكامل + إخراج</li>
+                        <li>نسخ متعددة للمنصات</li>
+                        <li>5 صور احترافية للمنتج</li>
+                        <li>تقرير تسويقي متكامل</li>
+                    </ul>
+                    <a href="https://wa.me/213540177414?text=أريد حجز باقة الأعمال بسعر 30,000 دج" 
+                       class="btn" 
+                       target="_blank">
+                        🏆 احجز الباقة
+                    </a>
+                </div>
+                <div class="pricing-card">
+                    <h3>باقة الذكاء الاصطناعي</h3>
+                    <div class="price">50,000 <span class="price-duration">دج</span></div>
+                    <ul class="pricing-features">
+                        <li>وكيل ذكاء اصطناعي مخصص</li>
+                        <li>أتمتة متعددة المنصات</li>
+                        <li>شات بوت ذكي للموقع</li>
+                        <li>تحليل بيانات متقدم</li>
+                        <li>دعم فني لمدة شهر</li>
+                    </ul>
+                    <a href="https://wa.me/213540177414?text=أريد حجز باقة الذكاء الاصطناعي بسعر 50,000 دج" 
+                       class="btn" 
+                       target="_blank">
+                        احجز الباقة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نظام الحجز -->
+    <section class="booking-system" id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>احجز موعد التصوير</h2>
+                <p style="color: #ccc;">اختر الموعد المناسب لتصوير فيديوك الإشهاري</p>
+            </div>
+            <div class="calendar">
+                <div class="calendar-header">
+                    <h3>ديسمبر 2024</h3>
+                    <div>
+                        <button class="btn" style="padding: 8px 15px; margin-left: 10px;">‹ الشهر السابق</button>
+                        <button class="btn" style="padding: 8px 15px;">الشهر التالي ›</button>
+                    </div>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-day">الأحد</div>
+                    <div class="calendar-day">الإثنين</div>
+                    <div class="calendar-day">الثلاثاء</div>
+                    <div class="calendar-day">الأربعاء</div>
+                    <div class="calendar-day">الخميس</div>
+                    <div class="calendar-day">الجمعة</div>
+                    <div class="calendar-day">السبت</div>
+                    
+                    <!-- أيام الشهر -->
+                    <div class="calendar-day"></div>
+                    <div class="calendar-day"></div>
+                    <div class="calendar-day">1</div>
+                    <div class="calendar-day">2</div>
+                    <div class="calendar-day available">3</div>
+                    <div class="calendar-day available">4</div>
+                    <div class="calendar-day">5</div>
+                    
+                    <div class="calendar-day available">6</div>
+                    <div class="calendar-day booked">7</div>
+                    <div class="calendar-day available">8</div>
+                    <div class="calendar-day available">9</div>
+                    <div class="calendar-day">10</div>
+                    <div class="calendar-day available">11</div>
+                    <div class="calendar-day">12</div>
+                    
+                    <div class="calendar-day available">13</div>
+                    <div class="calendar-day available">14</div>
+                    <div class="calendar-day booked">15</div>
+                    <div class="calendar-day available">16</div>
+                    <div class="calendar-day">17</div>
+                    <div class="calendar-day available">18</div>
+                    <div class="calendar-day">19</div>
+                    
+                    <div class="calendar-day available">20</div>
+                    <div class="calendar-day available">21</div>
+                    <div class="calendar-day">22</div>
+                    <div class="calendar-day available">23</div>
+                    <div class="calendar-day">24</div>
+                    <div class="calendar-day available">25</div>
+                    <div class="calendar-day">26</div>
+                    
+                    <div class="calendar-day available">27</div>
+                    <div class="calendar-day available">28</div>
+                    <div class="calendar-day">29</div>
+                    <div class="calendar-day">30</div>
+                    <div class="calendar-day">31</div>
+                </div>
+                <div style="margin-top: 2rem; text-align: center;">
+                    <div style="display: flex; gap: 2rem; justify-content: center; margin-bottom: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 20px; height: 20px; background: var(--green); border-radius: 4px;"></div>
+                            <span>متاح</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 20px; height: 20px; background: var(--red); border-radius: 4px;"></div>
+                            <span>محجوز</span>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="showBookingForm()">📅 احجز هذا الموعد</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بوابة الدفع -->
+    <section class="payment-section" id="payment">
+        <div class="container">
+            <div class="section-title">
+                <h2>بوابة الدفع الآمن</h2>
+                <p style="color: #666;">اختر طريقة الدفع المناسبة لك</p>
+            </div>
+            <div class="payment-options">
+                <div class="payment-method" onclick="selectPayment('cc')">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>بطاقة ائتمان</h3>
+                    <p>دفع آمن عبر البطاقات</p>
+                </div>
+                <div class="payment-method" onclick="selectPayment('paypal')">
+                    <i class="fab fa-paypal"></i>
+                    <h3>باي بال</h3>
+                    <p>الدفع عبر باي بال</p>
+                </div>
+                <div class="payment-method" onclick="selectPayment('bank')">
+                    <i class="fas fa-university"></i>
+                    <h3>تحويل بنكي</h3>
+                    <p>تحويل مباشر للبنك</p>
+                </div>
+                <div class="payment-method" onclick="selectPayment('cib')">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>CIB</h3>
+                    <p>الدفع عبر CIB</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التقييمات -->
+    <section class="ratings" id="ratings">
+        <div class="container">
+            <div class="section-title">
+                <h2>تقييمات عملائنا</h2>
+                <p style="color: #ccc;">ما يقولونه عن خدماتنا</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <h3>أحمد بوعزة</h3>
+                        <div class="stars">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    <p>"فيديو إشهاري رائع ساعدني في زيادة مبيعات متجري بنسبة 300% خلال أسبوعين فقط!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <h3>فاطمة الزهراء</h3>
+                        <div class="stars">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    <p>"احترافية عالية في التصوير والمونتاج، فريق عمل مميز وسريع في التسليم."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <h3>محمد شريف</h3>
+                        <div class="stars">
+                            ⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    <p>"خدمة الذكاء الاصطناعي ساعدتني في أتمتة متجري الإلكتروني وتوفير الكثير من الوقت."</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://wa.me/213540177414?text=أريد إضافة تقييم لخدمات 4POWER DZ" 
+                   class="btn" 
+                   target="_blank">
+                    ⭐ أضف تقييمك
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج الطلب -->
+    <section class="order-form" id="order">
+        <div class="container">
+            <div class="section-title">
+                <h2>اطلب خدمتك الآن</h2>
+                <p style="color: #ccc;">املئ النموذج وسنتصل بك خلال دقائق</p>
+            </div>
+            <div class="form-container">
+                <form id="serviceForm">
+                    <div class="form-group">
+                        <label for="package">اختر الباقة:</label>
+                        <select class="form-control" id="package" required>
+                            <option value="">-- اختر الباقة --</option>
+                            <option value="1500">باقة 1,500 دج</option>
+                            <option value="30000">باقة 30,000 دج</option>
+                            <option value="50000">باقة الذكاء الاصطناعي 50,000 دج</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل:</label>
+                        <input type="text" class="form-control" id="name" required placeholder="أدخل اسمك الكامل">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف:</label>
+                        <input type="tel" class="form-control" id="phone" required placeholder="مثال: 0540177414">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني:</label>
+                        <input type="email" class="form-control" id="email" required placeholder="zaki4power@gmail.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product">نوع المنتج/الخدمة:</label>
+                        <input type="text" class="form-control" id="product" required placeholder="مثال: مطعم، منتج إلكتروني، خدمة...">
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">
+                        🚀 إرسال الطلب والاتصال بي
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="logo" style="font-size: 2.5rem; margin-bottom: 1rem;">4POWER DZ</div>
+            <p>حلول فيديو إشهاري وأتمتة ذكية لتحقيق النجاح في الجزائر</p>
+            
+            <div class="social-links">
+                <a href="https://wa.me/213540177414" target="_blank" title="واتساب">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="tel:0540177414" title="اتصال">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:zaki4power@gmail.com" title="بريد إلكتروني">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61550157333399" target="_blank" title="فيسبوك">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://www.instagram.com/4power.dz/" target="_blank" title="انستغرام">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com/@4power.dz" target="_blank" title="تيك توك">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://maps.google.com/?q=Algeria" target="_blank" title="موقعنا">
+                    <i class="fas fa-map-marker-alt"></i>
+                </a>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 4POWER DZ. جميع الحقوق محفوظة.</p>
+                <p>الهاتف: 0540177414 | البريد: zaki4power@gmail.com | الجزائر</p>
+                <p style="margin-top: 1rem;">
+                    <a href="#privacy" style="color: #666; margin: 0 10px;">سياسة الخصوصية</a> | 
+                    <a href="#terms" style="color: #666; margin: 0 10px;">شروط الاستخدام</a> | 
+                    <a href="#contact" style="color: var(--yellow); margin: 0 10px;">اتصل بنا</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // نظام التبويب
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    btn.classList.add('active');
+                    const tabId = btn.getAttribute('data-tab') + '-tab';
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // معالجة نموذج الطلب
+            document.getElementById('serviceForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const package = document.getElementById('package').value;
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const product = document.getElementById('product').value;
+                
+                if(package && name && phone && email && product) {
+                    // إظهار شريط التحميل
+                    document.getElementById('loadingBar').style.display = 'block';
+                    
+                    const packageText = document.getElementById('package').options[document.getElementById('package').selectedIndex].text;
+                    
+                    const message = `🎬 طلب جديد من 4POWER DZ 🎬
+
+العميل: ${name}
+رقم الهاتف: ${phone}
+البريد: ${email}
+الباقة المختارة: ${packageText}
+نوع المنتج/الخدمة: ${product}
+
+شكراً لاختياركم 4POWER DZ! 🚀
+سيتم الاتصال بكم خلال 24 ساعة.`;
+
+                    const yourPhoneNumber = "213540177414";
+                    const whatsappURL = `https://wa.me/${yourPhoneNumber}?text=${encodeURIComponent(message)}`;
+                    
+                    // إرسال بعد تأخير بسيط لمحاكاة التحميل
+                    setTimeout(() => {
+                        window.open(whatsappURL, '_blank');
+                        document.getElementById('loadingBar').style.display = 'none';
+                        
+                        alert(`شكراً ${name}! تم إرسال طلبك بنجاح. سنتصل بك على الرقم ${phone} خلال 24 ساعة.`);
+                        
+                        this.reset();
+                    }, 1500);
+                    
+                } else {
+                    alert('⚠ يرجى ملئ جميع الحقول المطلوبة');
+                }
+            });
+
+            // تأثيرات الظهور
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+
+            // تتبع النقرات على الروابط
+            document.querySelectorAll('a[target="_blank"]').forEach(link => {
+                link.addEventListener('click', function() {
+                    // يمكنك إضافة كود تتبع هنا (Google Analytics)
+                    console.log('نقر على رابط:', this.href);
+                });
+            });
+        });
+
+        // نظام الحجز
+        function showBookingForm() {
+            const selectedDate = document.querySelector('.calendar-day.available:hover');
+            if (selectedDate) {
+                const message = `📅 أريد حجز موعد تصوير للموعد: ${selectedDate.textContent} ديسمبر 2024`;
+                const whatsappURL = `https://wa.me/213540177414?text=${encodeURIComponent(message)}`;
+                window.open(whatsappURL, '_blank');
+            } else {
+                alert('⚠ يرجى اختيار موعد متاح أولاً');
+            }
+        }
+
+        // بوابة الدفع
+        function selectPayment(method) {
+            const methods = {
+                'cc': 'بطاقة ائتمان',
+                'paypal': 'باي بال', 
+                'bank': 'تحويل بنكي',
+                'cib': 'CIB'
+            };
+            
+            const message = `💳 أريد الدفع باستخدام: ${methods[method]}`;
+            const whatsappURL = `https://wa.me/213540177414?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // إشعار ترحيب
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                console.log('🚀 موقع 4POWER DZ جاهز للعمل!');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
